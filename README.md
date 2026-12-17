@@ -46,6 +46,10 @@ flutter pub get
 flutter run
 ```
 
+### Releasing
+
+See [docs/ios-release.md](docs/ios-release.md) for building and uploading an iOS release and for fixing code-signing problems.
+
 ### Localization Workflow
 
 1. Add a new key to all ARB files:
