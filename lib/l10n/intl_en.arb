@@ -89,5 +89,6 @@
   "removePicture": "Remove picture",
   "imageSelectionFailed": "Image action failed",
   "viewAsGrid": "View as grid",
-  "viewAsList": "View as list"
+  "viewAsList": "View as list",
+  "showCalendarTab": "Show calendar in navigation"
 }

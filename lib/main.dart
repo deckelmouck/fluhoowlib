@@ -85,7 +85,7 @@ class MainNavigation extends StatefulWidget {
 }
 
 class _MainNavigationState extends State<MainNavigation> {
-  int _selectedIndex = 0;
+  String _selectedPage = 'library';
   List<Book> _books = [];
 
   final GlobalKey<LibraryPageState> _libraryPageKey =
@@ -104,59 +104,71 @@ class _MainNavigationState extends State<MainNavigation> {
     });
   }
 
-  List<Widget> get _pages => [
-    LibraryPage(key: _libraryPageKey, books: _books),
-    const CalendarPage(),
-    SettingPage(onLocaleChanged: widget.onLocaleChanged),
-    DevPage(),
-  ];
-
-  void _onItemTapped(int index) {
+  void _onItemTapped(String id) {
     setState(() {
-      _selectedIndex = index;
+      _selectedPage = id;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final devMode = context.watch<AppsettingsProvider>().devMode;
-    final selectedIndex = _selectedIndex.clamp(0, devMode ? 3 : 2);
+    final appSettings = context.watch<AppsettingsProvider>();
+    final devMode = appSettings.devMode;
+    final showCalendar = appSettings.showCalendar;
+    final loc = AppLocalizations.of(context)!;
 
-    List<BottomNavigationBarItem> bottom = [
-      BottomNavigationBarItem(
-        icon: Icon(Icons.home, size: 24),
-        label: AppLocalizations.of(context)!.myLibrary,
-      ),
-      BottomNavigationBarItem(
-        icon: Icon(Icons.calendar_month, size: 24),
-        label: AppLocalizations.of(context)!.calendar,
-      ),
-      BottomNavigationBarItem(
-        icon: Icon(Icons.settings, size: 24),
-        label: AppLocalizations.of(context)!.settings,
-      ),
-    ];
+    final destinations =
+        <({String id, Widget page, BottomNavigationBarItem item})>[
+          (
+            id: 'library',
+            page: LibraryPage(key: _libraryPageKey, books: _books),
+            item: BottomNavigationBarItem(
+              icon: Icon(Icons.home, size: 24),
+              label: loc.myLibrary,
+            ),
+          ),
+          if (showCalendar)
+            (
+              id: 'calendar',
+              page: const CalendarPage(),
+              item: BottomNavigationBarItem(
+                icon: Icon(Icons.calendar_month, size: 24),
+                label: loc.calendar,
+              ),
+            ),
+          (
+            id: 'settings',
+            page: SettingPage(onLocaleChanged: widget.onLocaleChanged),
+            item: BottomNavigationBarItem(
+              icon: Icon(Icons.settings, size: 24),
+              label: loc.settings,
+            ),
+          ),
+          if (devMode)
+            (
+              id: 'dev',
+              page: DevPage(),
+              item: BottomNavigationBarItem(
+                icon: Icon(Icons.developer_mode, size: 24),
+                label: "dev",
+              ),
+            ),
+        ];
 
-    if (devMode) {
-      bottom.add(
-        BottomNavigationBarItem(
-          icon: Icon(Icons.developer_mode, size: 24),
-          label: "dev",
-        ),
-      );
-    }
+    final found = destinations.indexWhere((d) => d.id == _selectedPage);
+    final selectedIndex = found < 0 ? 0 : found;
 
     return Scaffold(
-      body: _pages[selectedIndex],
+      body: destinations[selectedIndex].page,
       bottomNavigationBar: Container(
         constraints: BoxConstraints(minHeight: 70, maxHeight: 90),
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           selectedFontSize: 12,
           unselectedFontSize: 12,
-          items: bottom,
+          items: [for (final d in destinations) d.item],
           currentIndex: selectedIndex,
-          onTap: _onItemTapped,
+          onTap: (i) => _onItemTapped(destinations[i].id),
         ),
       ),
     );

@@ -10,6 +10,7 @@ class AppsettingsProvider extends ChangeNotifier {
   bool _showDevSwitch = false;
   bool _darkMode = false;
   bool _libraryGridView = false;
+  bool _showCalendar = true;
   String? _languageCode;
   bool _loaded = false;
 
@@ -25,6 +26,7 @@ class AppsettingsProvider extends ChangeNotifier {
     _showDevSwitch = settings.showDevSwitch;
     _darkMode = settings.darkMode;
     _libraryGridView = settings.libraryGridView;
+    _showCalendar = settings.showCalendar;
     _languageCode = settings.languageCode;
     _loaded = true;
     notifyListeners();
@@ -40,6 +42,7 @@ class AppsettingsProvider extends ChangeNotifier {
       showDevSwitch: _showDevSwitch,
       darkMode: _darkMode,
       libraryGridView: _libraryGridView,
+      showCalendar: _showCalendar,
       languageCode: _languageCode,
     );
     await _repository.saveSettings(settings);
@@ -88,6 +91,14 @@ class AppsettingsProvider extends ChangeNotifier {
 
   void setDarkMode(bool newMode) {
     _darkMode = newMode;
+    notifyListeners();
+    _saveSettings();
+  }
+
+  bool get showCalendar => _showCalendar;
+
+  void setShowCalendar(bool enabled) {
+    _showCalendar = enabled;
     notifyListeners();
     _saveSettings();
   }

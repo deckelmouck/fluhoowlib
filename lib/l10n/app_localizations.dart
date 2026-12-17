@@ -637,6 +637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View as list'**
   String get viewAsList;
+
+  /// No description provided for @showCalendarTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Show calendar in navigation'**
+  String get showCalendarTab;
 }
 
 class _AppLocalizationsDelegate

@@ -115,6 +115,22 @@ class _SettingPageState extends State<SettingPage> {
                       ),
                     ],
                   ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ListTile(
+                          title: Text(loc.calendar),
+                          subtitle: Text(loc.showCalendarTab),
+                        ),
+                      ),
+                      Switch(
+                        value: appSettings.showCalendar,
+                        onChanged: (val) {
+                          appSettings.setShowCalendar(val);
+                        },
+                      ),
+                    ],
+                  ),
                   if (appSettings.showDevSwitch)
                     Row(
                       children: [

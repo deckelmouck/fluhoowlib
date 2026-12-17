@@ -111,5 +111,10 @@ Future<void> migrateDatabase(
   if (oldVersion < 13) {
     await db.execute('''ALTER TABLE books ADD COLUMN coverImageKey TEXT;''');
   }
+  if (oldVersion < 14) {
+    await db.execute(
+      '''ALTER TABLE app_settings ADD COLUMN showCalendar INTEGER DEFAULT 1;''',
+    );
+  }
   // Add future migrations here
 }

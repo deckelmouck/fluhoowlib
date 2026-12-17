@@ -290,4 +290,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewAsList => 'Als Liste anzeigen';
+
+  @override
+  String get showCalendarTab => 'Kalender in der Navigation anzeigen';
 }
