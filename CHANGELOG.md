@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.17.0] - 2026-12-17
+- add setting to show/hide the calendar tab (saved for next start)
+
 ## [0.16.0] - 2026-09-10
 - add book covers to book
 - updated library ui list and tiles
