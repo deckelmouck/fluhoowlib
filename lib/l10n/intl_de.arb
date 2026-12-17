@@ -89,5 +89,6 @@
   "removePicture": "Bild entfernen",
   "imageSelectionFailed": "Bildaktion fehlgeschlagen",
   "viewAsGrid": "Als Raster anzeigen",
-  "viewAsList": "Als Liste anzeigen"
+  "viewAsList": "Als Liste anzeigen",
+  "showCalendarTab": "Kalender in der Navigation anzeigen"
 }

@@ -6,6 +6,7 @@ class AppSettings {
   bool showDevSwitch;
   bool darkMode;
   bool libraryGridView;
+  bool showCalendar;
   String? languageCode;
 
   AppSettings({
@@ -16,6 +17,7 @@ class AppSettings {
     required this.showDevSwitch,
     required this.darkMode,
     required this.libraryGridView,
+    this.showCalendar = true,
     this.languageCode,
   });
 
@@ -28,6 +30,7 @@ class AppSettings {
       showDevSwitch: (map['showDevSwitch'] ?? 0) == 1,
       darkMode: (map['darkMode'] ?? 0) == 1,
       libraryGridView: (map['libraryGridView'] ?? 0) == 1,
+      showCalendar: (map['showCalendar'] ?? 1) == 1,
       languageCode: map['languageCode'],
     );
   }
@@ -41,6 +44,7 @@ class AppSettings {
       'showDevSwitch': showDevSwitch ? 1 : 0,
       'darkMode': darkMode ? 1 : 0,
       'libraryGridView': libraryGridView ? 1 : 0,
+      'showCalendar': showCalendar ? 1 : 0,
       'languageCode': languageCode,
     };
   }

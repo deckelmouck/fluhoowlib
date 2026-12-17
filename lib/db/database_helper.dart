@@ -26,7 +26,7 @@ class DatabaseHelper {
     final path = join(dbPath, 'hoowlib.db');
     return await openDatabase(
       path,
-      version: 13,
+      version: 14,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE books(
@@ -61,6 +61,7 @@ class DatabaseHelper {
             showDevSwitch INTEGER,
             darkMode INTEGER,
             libraryGridView INTEGER,
+            showCalendar INTEGER DEFAULT 1,
             languageCode TEXT
           )
         ''');
@@ -73,6 +74,7 @@ class DatabaseHelper {
           'showDevSwitch': 0,
           'darkMode': 0,
           'libraryGridView': 0,
+          'showCalendar': 1,
           'languageCode': null,
         });
       },
@@ -149,6 +151,7 @@ class DatabaseHelper {
         showDevSwitch: false,
         darkMode: false,
         libraryGridView: false,
+        showCalendar: true,
         languageCode: null,
       );
     }
